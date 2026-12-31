@@ -69,6 +69,8 @@ lazy val nettyGrpcDependencies = Seq(
 ThisBuild / scalaVersion := V.scala3
 ThisBuild / organization := "io.github.adrielc"
 ThisBuild / resolvers += Resolver.mavenCentral
+// Hearth 0.4.8 is not released yet: a snapshot of it
+ThisBuild / resolvers += "central-snapshots" at "https://central.sonatype.com/repository/maven-snapshots/"
 ThisBuild / PB.protocVersion := "3.21.12"
 
 // Semantic versioning
@@ -498,7 +500,7 @@ lazy val core = (project in file("modules/graviton-core"))
     libraryDependencies ++= Seq(
       "dev.zio" %% "zio-schema"  % V.zioSchema,
       "dev.zio" %% "zio-schema-derivation" % V.zioSchema,
-      "com.kubuszok" %% "hearth" % "0.2.0",
+      "com.kubuszok" %% "hearth" % V.hearth,
       "io.getkyo" %% "kyo-data" % V.kyo,
       "io.getkyo" %% "kyo-core" % V.kyo,
       "io.getkyo" %% "kyo-prelude" % V.kyo,
@@ -514,7 +516,7 @@ lazy val core = (project in file("modules/graviton-core"))
       "dev.zio" %% "zio-test-sbt"      % V.zio % Test,
       "dev.zio" %% "zio-test-magnolia" % V.zio % Test
     ) ++ (CrossVersion.partialVersion(scalaVersion.value) match {
-      case Some((3, _)) => Seq(compilerPlugin("com.kubuszok" % "hearth-cross-quotes_3" % "0.2.0"))
+      case Some((3, _)) => Seq(compilerPlugin("com.kubuszok" % "hearth-cross-quotes_3" % V.hearth))
       case _            => Seq.empty
     })
   )

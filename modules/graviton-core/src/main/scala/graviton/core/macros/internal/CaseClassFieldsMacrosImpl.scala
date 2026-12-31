@@ -5,6 +5,7 @@ import hearth.*
 import hearth.fp.effect.*
 
 /** Cross-quotes macro logic for `CaseClassFields`. */
+@CrossMacroBundle
 private[macros] trait CaseClassFieldsMacrosImpl { this: MacroCommons =>
 
   /** Derives `List[String]` of case class field names for `A`. */
@@ -42,10 +43,10 @@ private[macros] trait CaseClassFieldsMacrosImpl { this: MacroCommons =>
       }
 
   private def attemptAsCaseClass[A: Type]: MIO[Expr[List[String]]] =
-    CaseClass.parse[A] match
+    CaseClass.parse[A].toOption match
       case Some(cc) =>
         implicit val StringType: Type[String] = Type.of[String]
-        val fields                            = cc.caseFields.map(_.value.name)
+        val fields                            = cc.caseFields.map(_.name)
         MIO.pure(Expr(fields))
       case None     =>
         MIO.fail(DerivationError.NotACaseClass(Type.prettyPrint[A]))

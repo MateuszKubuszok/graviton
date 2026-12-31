@@ -4,6 +4,7 @@ import hearth.*
 import hearth.fp.effect.*
 
 /** Cross-quotes macro logic for `HearthDebug`. */
+@CrossMacroBundle
 private[macros] trait HearthDebugMacrosImpl { this: MacroCommons =>
 
   final def typeNameExpr[A: Type]: Expr[String] =
