@@ -13,6 +13,7 @@ object Dependencies {
    */
   object V {
     val scala3     = "3.8.4"
+    val hearth     = "0.4.7-142-g32ce8056-SNAPSHOT"
     val zio        = "2.1.26"
     val zioJson    = "0.10.0"
     val zioSchema  = "1.8.6"
